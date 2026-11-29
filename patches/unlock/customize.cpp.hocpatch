@@ -2,7 +2,7 @@ FILE: Source/Atmosphere/stratosphere/loader/source/oc/customize.cpp
 
 ## CPU max-max voltage ceiling: 1200mV -> 1375mV (matches README's Mariko vmax)
 <<<<<<< SEARCH
-#define CPU_MAX_MAX_VOLT 1200000
+#define CPU_MAX_MAX_VOLT 1235000
 =======
 #define CPU_MAX_MAX_VOLT 1375000
 >>>>>>> REPLACE
@@ -64,6 +64,7 @@ FILE: Source/Atmosphere/stratosphere/loader/source/oc/customize.cpp
     DEACTIVATED_GPU_FREQ  /* 1459 (Disabled by default)   */,
     DEACTIVATED_GPU_FREQ  /* 1497 (Disabled by default)   */,
     DEACTIVATED_GPU_FREQ  /* 1536 (Disabled by default)   */,
+    DEACTIVATED_GPU_FREQ  /* 1574 (Disabled by default)   */,
 },
 =======
 .eristaGpuVoltArray = {
@@ -165,13 +166,14 @@ FILE: Source/Atmosphere/stratosphere/loader/source/oc/customize.cpp
 <<<<<<< SEARCH
     { 2601000, { 1702903, -36675, 113, }, { CPU_MAX_MAX_VOLT, } },
     { 2703000, { 1770375, -37515, 113, }, { CPU_MAX_MAX_VOLT, } },
+	{ 2805000, { 1838820, -37707, 113, }, { CPU_MAX_MAX_VOLT, } },
 },
 
 .marikoCpuDvfsTable1581Tbreak {
 =======
     { 2601000, { 1702903, -36675, 113, }, { CPU_MAX_MAX_VOLT, } },
     { 2703000, { 1770375, -37515, 113, }, { CPU_MAX_MAX_VOLT, } },
-	{ 2805000, { 1908891, -37707, 113, }, { CPU_MAX_MAX_VOLT, } },
+	{ 2805000, { 1838820, -37707, 113, }, { CPU_MAX_MAX_VOLT, } },
 	{ 2907000, { 1960388, -38395, 113, }, { CPU_MAX_MAX_VOLT, } },
 },
 
@@ -182,6 +184,7 @@ FILE: Source/Atmosphere/stratosphere/loader/source/oc/customize.cpp
 <<<<<<< SEARCH
     { 2601000, { 1787838, -35967, 113, }, { CPU_MAX_MAX_VOLT, } },
     { 2703000, { 1838820, -36648, 113, }, { CPU_MAX_MAX_VOLT, } },
+	{ 2805000, { 1908891, -37707, 113, }, { CPU_MAX_MAX_VOLT, } },
 },
 
 .marikoCpuDvfsTable1683Tbreak {
@@ -199,6 +202,7 @@ FILE: Source/Atmosphere/stratosphere/loader/source/oc/customize.cpp
 <<<<<<< SEARCH
     { 2601000, { 1787838, -35967, 113, }, { CPU_MAX_MAX_VOLT, } },
     { 2703000, { 1838820, -36648, 113, }, { CPU_MAX_MAX_VOLT, } },
+	{ 2805000, { 1908891, -37707, 113, }, { CPU_MAX_MAX_VOLT, } },
 },
 
 .marikoCpuDvfsTableExtreme {
@@ -216,13 +220,14 @@ FILE: Source/Atmosphere/stratosphere/loader/source/oc/customize.cpp
 <<<<<<< SEARCH
     { 2601000, { 1702903, -36675, 113, }, { CPU_MAX_MAX_VOLT, } },
     { 2703000, { 1775375, -37515, 113, }, { CPU_MAX_MAX_VOLT, } },
+	{ 2805000, { 1838820, -37707, 113, }, { CPU_MAX_MAX_VOLT, } },
 },
 
 .eristaGpuDvfsTable = {
 =======
     { 2601000, { 1702903, -36675, 113, }, { CPU_MAX_MAX_VOLT, } },
     { 2703000, { 1775375, -37515, 113, }, { CPU_MAX_MAX_VOLT, } },
-	{ 2805000, { 1787838, -35967, 113, }, { CPU_MAX_MAX_VOLT, } },
+	{ 2805000, { 1838820, -37707, 113, }, { CPU_MAX_MAX_VOLT, } },
 	{ 2907000, { 1908891, -37707, 113, }, { CPU_MAX_MAX_VOLT, } },
 },
 
@@ -398,6 +403,7 @@ FILE: Source/Atmosphere/stratosphere/loader/source/oc/customize.cpp
     { 1459200, { }, {       0,      0,    0,    0,     0,   0 } },
     { 1497600, { }, {       0,      0,    0,    0,     0,   0 } },
     { 1536000, { }, {       0,      0,    0,    0,     0,   0 } },
+    { 1574400, { }, {       0,      0,    0,    0,     0,   0 } },
 },
 =======
     { 1305600, { }, { 1163644, -12688, -648,    0,  1077,  40 } },

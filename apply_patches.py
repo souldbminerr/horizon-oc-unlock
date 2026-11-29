@@ -57,7 +57,7 @@ class PatchFile:
 
 
 def parse_patch_file(path):
-    text = path.read_text(encoding="utf-8", newline="")
+    text = path.read_text(encoding="utf-8").replace("\r\n", "\n").replace("\r", "\n")
     lines = text.split("\n")
 
     target_file = None

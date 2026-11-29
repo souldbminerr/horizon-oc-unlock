@@ -4,6 +4,9 @@ FILE: Source/hoc-clk/overlay/src/ui/gui/misc_gui.cpp
 <<<<<<< SEARCH
                     addGpuFreqVoltageButton(KipConfigValue_g_volt_1536000, "1536.0MHz", 1'536'000'000, ValueRange(0, 0, 0, "0", 1), "Voltage",
                                             &MgpuVmaxThresholds, {}, mGpuVolts_noAuto, false, true);
+                    addGpuFreqVoltageButton(KipConfigValue_g_volt_1574400, "1574.4MHz", 1'574'400'000, ValueRange(0, 0, 0, "0", 1), "Voltage",
+                                            &MgpuVmaxThresholds, {}, mGpuVolts_noAuto, false, true);
+
                 }
             }
         } else {
@@ -22,6 +25,7 @@ FILE: Source/hoc-clk/overlay/src/ui/gui/misc_gui.cpp
                                             &MgpuVmaxThresholds, {}, mGpuVolts_noAuto, false, true);
                     addGpuFreqVoltageButton(KipConfigValue_g_volt_1766400, "1766.4MHz", 1'766'400'000, ValueRange(0, 0, 0, "0", 1), "Voltage",
                                             &MgpuVmaxThresholds, {}, mGpuVolts_noAuto, false, true);
+
                 }
             }
         } else {
@@ -153,7 +157,7 @@ FILE: Source/hoc-clk/overlay/src/ui/gui/misc_gui.cpp
 
 ## RAM VDD2/VDDQ voltage slider max: both bumped to 1500000uV
 <<<<<<< SEARCH
-        addConfigButton(KipConfigValue_commonEmcMemVolt, "RAM VDD2 Voltage", ValueRange(912500, 1350000, 12500, "mV", 1000, 1), "Voltage",
+        addConfigButton(KipConfigValue_commonEmcMemVolt, "RAM VDD2 Voltage", ValueRange(912500, IsMariko() ? 1275000 : 1350000, 12500, "mV", 1000, 1), "Voltage",
                         &vdd2Thresholds, emc_voltage_label, noNamedValues, false, true);
 
         if (IsMariko()) {
@@ -170,7 +174,7 @@ FILE: Source/hoc-clk/overlay/src/ui/gui/misc_gui.cpp
 
 ## mariko CPU max voltage slider max: 1200 -> 1375mV
 <<<<<<< SEARCH
-            addConfigButton(KipConfigValue_marikoCpuMaxVolt, "CPU Max Voltage", ValueRange(1000, 1200, 5, "mV", 1), "CPU Max Voltage",
+            addConfigButton(KipConfigValue_marikoCpuMaxVolt, "CPU Max Voltage", ValueRange(1000, 1235, 5, "mV", 1), "CPU Max Voltage",
 =======
             addConfigButton(KipConfigValue_marikoCpuMaxVolt, "CPU Max Voltage", ValueRange(1000, 1375, 5, "mV", 1), "CPU Max Voltage",
 >>>>>>> REPLACE
@@ -184,7 +188,7 @@ FILE: Source/hoc-clk/overlay/src/ui/gui/misc_gui.cpp
 
 ## mariko GPU max voltage slider max: 960 -> 1525mV
 <<<<<<< SEARCH
-            addConfigButton(KipConfigValue_marikoGpuVmax, "GPU Maximum Voltage", ValueRange(800, 960, 5, "mV", 1), "GPU Maximum Voltage",
+            addConfigButton(KipConfigValue_marikoGpuVmax, "GPU Maximum Voltage", ValueRange(800, 995, 5, "mV", 1), "GPU Maximum Voltage",
 =======
             addConfigButton(KipConfigValue_marikoGpuVmax, "GPU Maximum Voltage", ValueRange(800, 1525, 5, "mV", 1), "GPU Maximum Voltage",
 >>>>>>> REPLACE
@@ -193,7 +197,8 @@ FILE: Source/hoc-clk/overlay/src/ui/gui/misc_gui.cpp
 <<<<<<< SEARCH
             std::vector<NamedValue> maxClkOptions = {
                 NamedValue("1963 MHz", 1963500, "Rating"), NamedValue("2091 MHz", 2091000), NamedValue("2193 MHz", 2193000), NamedValue("2295 MHz", 2295000),
-                NamedValue("2397 MHz", 2397000, "Safe Max"), NamedValue("2499 MHz", 2499000, "Unsafe Max"), NamedValue("2601 MHz", 2601000), NamedValue("2703 MHz", 2703000, "Absolute Max"),
+                NamedValue("2397 MHz", 2397000, "Safe Max"), NamedValue("2499 MHz", 2499000, "Unsafe Max"), NamedValue("2601 MHz", 2601000), NamedValue("2703 MHz", 2703000),
+                NamedValue("2805 MHz", 2805000, "Absolute Max"),
             };
 =======
             std::vector<NamedValue> maxClkOptions = {
@@ -254,7 +259,7 @@ FILE: Source/hoc-clk/overlay/src/ui/gui/misc_gui.cpp
 
 ## mariko CPU Low/High VMIN slider floors: 550->500mV (LF), 650->620mV (HF)
 <<<<<<< SEARCH
-            addConfigButton(KipConfigValue_marikoCpuLowVmin, "CPU Low VMIN", ValueRange(550, 750, 5, "mV", 1), "CPU VMIN", &thresholdsDisabled, {},
+            addConfigButton(KipConfigValue_marikoCpuLowVmin, "CPU Low VMIN", ValueRange(490, 750, 5, "mV", 1), "CPU VMIN", &thresholdsDisabled, {},
                             {}, false, true);
 
             addConfigButton(KipConfigValue_marikoCpuHighVmin, "CPU High VMIN", ValueRange(650, 900, 5, "mV", 1), "CPU VMIN", &thresholdsDisabled, {},
@@ -269,7 +274,9 @@ FILE: Source/hoc-clk/overlay/src/ui/gui/misc_gui.cpp
 
 ## GPU Custom Table editor: mGpuVolts (mariko) named-value list ceiling raised from 960mV to 1525mV (5mV steps), for both live and KIP-persisted per-frequency voltage selection
 <<<<<<< SEARCH
-            NamedValue("945mV", 945),     NamedValue("950mV", 950), NamedValue("955mV", 955), NamedValue("960mV", 960),
+            NamedValue("945mV", 945),     NamedValue("950mV", 950), NamedValue("955mV", 955), NamedValue("960mV", 960), NamedValue("965mV", 965),
+            NamedValue("970mV", 970),     NamedValue("975mV", 975), NamedValue("980mV", 980), NamedValue("985mV", 985), NamedValue("990mV", 990),
+            NamedValue("995mV", 995),
         };
 
         std::vector<NamedValue> eGpuVolts = {
@@ -340,7 +347,8 @@ FILE: Source/hoc-clk/overlay/src/ui/gui/misc_gui.cpp
 
 ## GPU Custom Table editor: mGpuVolts_noAuto (mariko, no-Auto variant) named-value list ceiling raised from 960mV to 1525mV
 <<<<<<< SEARCH
-            NamedValue("950mV", 950),     NamedValue("955mV", 955), NamedValue("960mV", 960),
+            NamedValue("950mV", 950),     NamedValue("955mV", 955), NamedValue("960mV", 960), NamedValue("965mV", 965), NamedValue("970mV", 970),
+            NamedValue("975mV", 975),     NamedValue("980mV", 980), NamedValue("985mV", 985), NamedValue("990mV", 990), NamedValue("995mV", 995),
         };
 
         std::vector<NamedValue> eGpuVolts_noAuto = {
@@ -376,10 +384,14 @@ FILE: Source/hoc-clk/overlay/src/ui/gui/misc_gui.cpp
 
 ## GPU Custom Table editor: eGpuVolts_noAuto (erista, no-Auto variant) named-value list ceiling raised from 995mV to 1525mV
 <<<<<<< SEARCH
+            NamedValue("945mV", 945),     NamedValue("950mV", 950), NamedValue("955mV", 955), NamedValue("960mV", 960), NamedValue("965mV", 965),
             NamedValue("970mV", 970),     NamedValue("975mV", 975), NamedValue("980mV", 980), NamedValue("985mV", 985), NamedValue("990mV", 990),
             NamedValue("995mV", 995),
         };
+
+        if (IsMariko()) {
 =======
+            NamedValue("945mV", 945),     NamedValue("950mV", 950), NamedValue("955mV", 955), NamedValue("960mV", 960), NamedValue("965mV", 965),
             NamedValue("970mV", 970),     NamedValue("975mV", 975), NamedValue("980mV", 980), NamedValue("985mV", 985), NamedValue("990mV", 990),
             NamedValue("995mV", 995),
             NamedValue("1000mV", 1000), NamedValue("1005mV", 1005), NamedValue("1010mV", 1010), NamedValue("1015mV", 1015), NamedValue("1020mV", 1020),
@@ -405,6 +417,8 @@ FILE: Source/hoc-clk/overlay/src/ui/gui/misc_gui.cpp
             NamedValue("1500mV", 1500), NamedValue("1505mV", 1505), NamedValue("1510mV", 1510), NamedValue("1515mV", 1515), NamedValue("1520mV", 1520),
             NamedValue("1525mV", 1525),
         };
+
+        if (IsMariko()) {
 >>>>>>> REPLACE
 
 ## Mariko SoC Max Volt: unlock 1225-1300mV (continuing the existing 25mV step pattern past the old 1200mV ceiling)
